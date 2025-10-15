@@ -1,0 +1,38 @@
+name: Multi-OS Testing - Venus Katerere
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Testing on Ubuntu
+        run: echo "Testing on Ubuntu..."
+      - name: Print OS info
+        run: uname -a
+      - name: Create and read file
+        run: |
+          echo "Ubuntu test by Venus Katerere" > test-ubuntu.txt
+          cat test-ubuntu.txt
+      - name: Ubuntu tests completed
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Testing on Windows
+        run: echo "Testing on Windows..."
+      - name: Print OS info
+        run: systeminfo
+      - name: Create and read file
+        run: |
+          Set-Content test-windows.txt "Windows test by Venus Katerere"
+          Get-Content test-windows.txt
+      - name: Windows tests completed
+        run: echo "Windows tests completed"
